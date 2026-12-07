@@ -1,5 +1,5 @@
 import { MessageCircle, Send } from "lucide-react"
-import { site } from "@/content/site"
+import { site, whatsappHref } from "@/content/site"
 
 /** Floating chat links. Messenger shows only when site.messengerUrl is set. */
 export function ChatButton() {
@@ -18,7 +18,7 @@ export function ChatButton() {
         </a>
       ) : null}
       <a
-        href={`https://wa.me/${site.whatsappNumber}`}
+        href={whatsappHref()}
         target="_blank"
         rel="noopener noreferrer"
         className="text-navy-900 shadow-lift inline-flex min-h-12 items-center gap-2 rounded-xl bg-amber-500 px-4 text-sm font-semibold transition-colors hover:bg-amber-400"

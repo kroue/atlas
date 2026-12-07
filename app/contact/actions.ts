@@ -61,7 +61,7 @@ export async function submitContact(
   if (rateLimited(ip)) {
     return {
       ok: false,
-      error: `Too many messages from this connection. Please try again in a few minutes or email ${site.email}.`,
+      error: `Too many messages from this connection. Please try again in a few minutes or message us on WhatsApp at ${site.phoneDisplay}.`,
     }
   }
 
@@ -85,7 +85,7 @@ export async function submitContact(
     )
     return {
       ok: false,
-      error: `The form is temporarily unavailable. Please email us at ${site.email}.`,
+      error: `The form is temporarily unavailable. Please call or message us on WhatsApp at ${site.phoneDisplay}.`,
     }
   }
 
@@ -121,7 +121,7 @@ export async function submitContact(
     console.error("[contact] Resend failed:", err)
     return {
       ok: false,
-      error: `We could not send your message just now. Please try again, or email us at ${site.email}.`,
+      error: `We could not send your message just now. Please try again, or message us on WhatsApp at ${site.phoneDisplay}.`,
     }
   }
 }

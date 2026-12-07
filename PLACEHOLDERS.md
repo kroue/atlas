@@ -1,57 +1,25 @@
-# What to replace before launch
+# What is still missing
 
-Everything here is marked in the code with `PLACEHOLDER`, `[REAL RESULT]`, `[Client name]` or similar, and shows a visible amber "Placeholder" or "Sample" label on the site where visitors could mistake it for real.
+The site is ready to publish. These items are optional or waiting on details you don't have yet. Each one switches on by itself once you fill it in.
 
-## Brand
+## When you have them (`content/site.ts`)
 
-- [ ] **Logo.** `components/site/wordmark.tsx` is a text wordmark. Replace it with your logo file.
-- [ ] **Favicon.** `app/icon.svg` is an "A" monogram built from the wordmark.
-- [ ] **Social share image.** `app/opengraph-image.tsx` generates a navy card with the tagline. Replace it with a designed image if you like.
-- [ ] **Tagline.** `content/site.ts` > `tagline`.
+- [ ] **Business email.** Set `email`. It then appears in the footer, contact page, privacy policy and structured data.
+- [ ] **Email delivery for the contact form.** Until this is set, the form opens WhatsApp with the visitor's message filled in. To receive form messages by email instead, create a Resend account, verify your domain, and set `RESEND_API_KEY`, `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL` in Vercel (see `.env.example`), then redeploy.
+- [ ] **Office address.** Set `mapQuery` to the address as you would type it into Google Maps. The map then appears on the contact page.
+- [ ] **Messenger.** Set `messengerUrl` (e.g. `https://m.me/yourpage`) to add the Messenger button.
+- [ ] **Social profiles.** Add entries to `social`, e.g. `{ label: "Facebook", href: "https://www.facebook.com/yourpage" }`.
+- [ ] **Domain.** Add it in Vercel, then set `NEXT_PUBLIC_SITE_URL`. Until then the Vercel address is used for links, the sitemap and share previews.
 
-## Contact details (`content/site.ts`)
+## Please check
 
-- [ ] City and country (`location`). It appears in the footer, About and the home page call to action.
-- [ ] Email, phone and street address.
-- [ ] Office hours.
-- [ ] `mapQuery`: your address as you would type it into Google Maps. The map appears once it is set.
-- [ ] `whatsappNumber`: international format, digits only.
-- [ ] `messengerUrl` (optional). The Messenger button appears once it is set.
-- [ ] Social profile URLs. Remove any network you do not use.
-- [ ] Domain: set `NEXT_PUBLIC_SITE_URL`.
+- [ ] **Office hours.** Set to Monday to Friday, 8:00 AM to 5:00 PM. Change `hours` if you open on Saturdays.
+- [ ] **MEEDO case study** (`content/projects.ts`). Written from the MEEDO and MEEDO-READER repositories. Confirm the wording, and that South Wao Water System agrees to be named and to have its logo shown on the home page and case study. The repositories credit Sysware Computer Sales & Services as the system's owner, so check you are comfortable presenting it as Atlas work.
+- [ ] **MEEDO screenshots.** The cover is an illustration drawn from the real screens with demo data. Real screenshots (16:10, no residents' personal data) can replace `public/images/portfolio/meedo-cover.svg`.
+- [ ] **Promises and claims.** "We reply within one working day", "first consultation free", the Why Atlas points (written scope first, you own what we make, support plans) and the package tiers are written as sensible defaults. Change any that don't match how you work.
+- [ ] **Budget ranges** (`content/company.ts`). In Philippine pesos; adjust the bands if needed.
+- [ ] **Privacy policy** (`app/privacy/page.tsx`). Drafted for the Data Privacy Act of 2012. Have a lawyer review it, and name your Data Protection Officer if you want a person listed.
 
-## Email delivery
+## Brand files
 
-- [ ] Create a Resend account, verify your domain, and set `RESEND_API_KEY`, `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL` (see `.env.example`).
-- [ ] Budget ranges in `content/company.ts` are in US dollars. Change the currency and bands to suit your market.
-
-## Photos and images
-
-- [ ] **Team photos.** `content/people.ts` > `team[].photo`. Initials show until you add them.
-- [ ] **Portfolio screenshots.** `content/projects.ts` > `cover`. The six covers in `public/images/placeholders/` are labeled placeholders.
-- [ ] **Client logos.** `content/people.ts` > `clientLogos`. The logo row stays hidden while this is empty.
-
-## Content
-
-- [ ] **Projects.** All six in `content/projects.ts` are samples. For each real one, add the client name, the challenge, what you built, a measured result, and set `sample: false`. Only publish client names you have permission to use.
-- [ ] **Testimonials.** All three in `content/people.ts` are samples. Use real quotes with the client's permission and set `sample: false`.
-- [ ] **Team.** Real names and roles in `content/people.ts`.
-- [ ] **Company story.** `app/about/page.tsx`, "Our story" section. The current text is a template.
-- [ ] **Mission and vision.** `app/about/page.tsx`. Confirm or rewrite.
-- [ ] **Why Atlas promises.** `content/company.ts` > `strengths`. Confirm each one is true: written scope first, client ownership of files, support plans.
-- [ ] **Response time.** "We will reply within one working day" appears in the call to action band, the contact page and the success message. Change it if it is not your standard.
-- [ ] **Process steps.** `content/company.ts` > `processSteps`. Check they match how you actually work.
-- [ ] **Packages.** `content/company.ts` > `packages`. Adjust the scope of each tier. There are no prices on purpose.
-- [ ] **Blog posts.** Both in `content/posts.ts` are samples. Add a real author and date, edit, and set `sample: false`.
-
-## Figures
-
-- [ ] The home page shows no statistics. The facts strip only states things that are true from the site itself (21 services, 3 disciplines). If you want numbers such as projects delivered or years in business, add them only with a real source.
-
-## Sample PDF
-
-- [ ] `public/downloads/atlas-sample-interactive-pdf.pdf` is generated by `scripts/build-sample-pdf.mjs` and links to example.com. Replace it with a real sample from your portfolio, or edit the script and run `npm run build:pdf`. If the page count changes, update `samplePdf.size` in `content/site.ts`.
-
-## Legal
-
-- [ ] The contact form collects personal data. Add a privacy policy page and link it from the footer and the form, following the data protection law that applies where you operate.
+- `public/brand/atlas-logo.svg` (for light backgrounds), `atlas-logo-white.svg` (for dark backgrounds) and `atlas-mark.svg` (square, for profile pictures). The text in the two logo files needs the Plus Jakarta Sans font installed; convert the text to outlines before sending them to a printer.

@@ -1,6 +1,6 @@
-import { Clock, Mail, MapPin, Phone } from "lucide-react"
+import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react"
 import { pageMeta } from "@/lib/seo"
-import { site } from "@/content/site"
+import { site, whatsappHref } from "@/content/site"
 import { PageHeader } from "@/components/site/bits"
 import { ContactForm } from "@/components/site/contact-form"
 
@@ -12,6 +12,10 @@ export const metadata = pageMeta({
 })
 
 export default function ContactPage() {
+  // Until email delivery is configured, the form hands the message to WhatsApp instead of dropping it.
+  const emailReady = Boolean(
+    process.env.RESEND_API_KEY && process.env.CONTACT_TO_EMAIL,
+  )
   const mapSrc = site.mapQuery
     ? `https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&output=embed`
     : ""
@@ -26,7 +30,7 @@ export default function ContactPage() {
       <section className="section bg-soft">
         <div className="container-site grid gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-7">
-            <ContactForm />
+            <ContactForm delivery={emailReady ? "email" : "whatsapp"} />
           </div>
 
           <aside
@@ -36,21 +40,23 @@ export default function ContactPage() {
             <div className="card-base p-6 sm:p-8">
               <h2 className="text-xl font-bold">Reach us directly</h2>
               <ul className="mt-5 flex flex-col gap-4">
-                <li className="flex gap-3">
-                  <Mail
-                    className="text-navy-700 mt-1 size-5 shrink-0"
-                    aria-hidden
-                  />
-                  <div>
-                    <p className="text-muted-ink text-sm">Email</p>
-                    <a
-                      href={`mailto:${site.email}`}
-                      className="text-link inline-flex min-h-11 items-center font-semibold"
-                    >
-                      {site.email}
-                    </a>
-                  </div>
-                </li>
+                {site.email ? (
+                  <li className="flex gap-3">
+                    <Mail
+                      className="text-navy-700 mt-1 size-5 shrink-0"
+                      aria-hidden
+                    />
+                    <div>
+                      <p className="text-muted-ink text-sm">Email</p>
+                      <a
+                        href={`mailto:${site.email}`}
+                        className="text-link inline-flex min-h-11 items-center font-semibold"
+                      >
+                        {site.email}
+                      </a>
+                    </div>
+                  </li>
+                ) : null}
                 <li className="flex gap-3">
                   <Phone
                     className="text-navy-700 mt-1 size-5 shrink-0"
@@ -67,19 +73,35 @@ export default function ContactPage() {
                   </div>
                 </li>
                 <li className="flex gap-3">
+                  <MessageCircle
+                    className="text-navy-700 mt-1 size-5 shrink-0"
+                    aria-hidden
+                  />
+                  <div>
+                    <p className="text-muted-ink text-sm">WhatsApp</p>
+                    <a
+                      href={whatsappHref()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-link inline-flex min-h-11 items-center font-semibold"
+                    >
+                      Message us on WhatsApp
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  </div>
+                </li>
+                <li className="flex gap-3">
                   <MapPin
                     className="text-navy-700 mt-1 size-5 shrink-0"
                     aria-hidden
                   />
                   <div>
-                    <p className="text-muted-ink text-sm">Office</p>
-                    <address className="not-italic">
-                      {site.address.map((line) => (
-                        <span key={line} className="block">
-                          {line}
-                        </span>
-                      ))}
-                    </address>
+                    <p className="text-muted-ink text-sm">Location</p>
+                    <p>{site.location}</p>
+                    <p className="text-muted-ink text-sm">
+                      Meetings in person or online. We work with clients
+                      anywhere.
+                    </p>
                   </div>
                 </li>
                 <li className="flex gap-3">
@@ -93,28 +115,30 @@ export default function ContactPage() {
                   </div>
                 </li>
               </ul>
-              <div className="border-line mt-6 border-t pt-5">
-                <p className="text-muted-ink text-sm">Follow us</p>
-                <ul className="mt-1 flex flex-wrap gap-x-5">
-                  {site.social.map((s) => (
-                    <li key={s.label}>
-                      <a
-                        href={s.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-link inline-flex min-h-11 items-center font-semibold"
-                      >
-                        {s.label}
-                        <span className="sr-only"> (opens in a new tab)</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              {site.social.length > 0 ? (
+                <div className="border-line mt-6 border-t pt-5">
+                  <p className="text-muted-ink text-sm">Follow us</p>
+                  <ul className="mt-1 flex flex-wrap gap-x-5">
+                    {site.social.map((s) => (
+                      <li key={s.label}>
+                        <a
+                          href={s.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-link inline-flex min-h-11 items-center font-semibold"
+                        >
+                          {s.label}
+                          <span className="sr-only"> (opens in a new tab)</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
             </div>
 
-            <div className="card-base overflow-hidden">
-              {mapSrc ? (
+            {mapSrc ? (
+              <div className="card-base overflow-hidden">
                 <iframe
                   src={mapSrc}
                   title={`Map showing the ${site.name} office`}
@@ -122,25 +146,8 @@ export default function ContactPage() {
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                 />
-              ) : (
-                <div className="grid aspect-[4/3] place-items-center bg-white p-8 text-center">
-                  <div>
-                    <MapPin
-                      className="text-navy-700 mx-auto size-8"
-                      aria-hidden
-                    />
-                    <p className="text-navy-900 mt-3 font-semibold">
-                      Map placeholder
-                    </p>
-                    <p className="text-muted-ink mt-1 text-sm">
-                      Set <code className="bg-soft rounded px-1">mapQuery</code>{" "}
-                      in content/site.ts to your office address and the map
-                      appears here.
-                    </p>
-                  </div>
-                </div>
-              )}
-            </div>
+              </div>
+            ) : null}
           </aside>
         </div>
       </section>

@@ -50,10 +50,16 @@ const organizationLd = {
   name: site.name,
   url: site.url,
   description: site.description,
-  email: site.email,
+  foundingDate: String(site.founded),
   telephone: site.phoneDisplay,
-  address: { "@type": "PostalAddress", streetAddress: site.address.join(", ") },
-  sameAs: site.social.map((s) => s.href),
+  ...(site.email ? { email: site.email } : {}),
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: site.city,
+    addressRegion: site.region,
+    addressCountry: site.country,
+  },
+  ...(site.social.length ? { sameAs: site.social.map((s) => s.href) } : {}),
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -5,17 +5,13 @@ import { Check } from "lucide-react"
 import { site } from "@/content/site"
 import { serviceGroups, servicesByGroup, services } from "@/content/services"
 import { featuredProjects } from "@/content/projects"
-import { testimonials, clientLogos } from "@/content/people"
+import { clientLogos } from "@/content/people"
 import { strengths } from "@/content/company"
 import { Button } from "@/components/ui/button"
 import { HeroMockup } from "@/components/site/hero-mockup"
 import { Reveal } from "@/components/site/reveal"
 import { ProjectCard } from "@/components/site/project-card"
-import {
-  CtaBand,
-  PlaceholderBadge,
-  SectionHeading,
-} from "@/components/site/bits"
+import { CtaBand, SectionHeading } from "@/components/site/bits"
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -23,8 +19,8 @@ export const metadata: Metadata = {
 
 // Each fact is true from the business itself, not a performance claim.
 const facts = [
+  `Founded in ${site.founded}, based in ${site.city}`,
   `${services.length} services across ${serviceGroups.length} disciplines`,
-  "One team from discovery to support",
   "Written scope and quote before work starts",
   "First consultation free",
 ]
@@ -85,14 +81,18 @@ export default function HomePage() {
             </p>
             <ul className="mt-4 flex flex-wrap items-center gap-x-10 gap-y-6">
               {clientLogos.map((logo) => (
-                <li key={logo.name}>
+                <li
+                  key={logo.name}
+                  className="text-navy-900 flex items-center gap-3 font-semibold"
+                >
                   <Image
                     src={logo.src}
-                    alt={logo.name}
-                    width={140}
-                    height={40}
-                    className="h-8 w-auto opacity-80 grayscale"
+                    alt=""
+                    width={56}
+                    height={56}
+                    className="size-14"
                   />
+                  {logo.name}
                 </li>
               ))}
             </ul>
@@ -163,9 +163,6 @@ export default function HomePage() {
               title="Why businesses choose Atlas"
               intro="We work like an in-house team you do not have to hire: close to your business, clear about cost and around after launch."
             />
-            <PlaceholderBadge className="mt-6">
-              Confirm these promises before launch
-            </PlaceholderBadge>
           </Reveal>
           <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:col-span-8">
             {strengths.map((s, i) => (
@@ -188,7 +185,7 @@ export default function HomePage() {
           <Reveal className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <SectionHeading
               title="Recent work"
-              intro="A selection of software, websites and content we have delivered for clients."
+              intro="A real project from brief to launch: the problem, what we built and what changed for the client."
             />
             <Link
               href="/portfolio"
@@ -197,46 +194,20 @@ export default function HomePage() {
               Browse the full portfolio
             </Link>
           </Reveal>
-          <ul className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <ul
+            className={
+              featuredProjects.length > 1
+                ? "mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3"
+                : "mt-12 grid gap-8"
+            }
+          >
             {featuredProjects.map((p, i) => (
               <li key={p.slug}>
                 <Reveal delay={i * 0.06} className="h-full">
-                  <ProjectCard project={p} />
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="section bg-soft">
-        <div className="container-site">
-          <Reveal>
-            <SectionHeading title="What clients say" />
-          </Reveal>
-          <ul className="mt-12 grid gap-6 md:grid-cols-3">
-            {testimonials.map((t, i) => (
-              <li key={i}>
-                <Reveal delay={i * 0.06} className="h-full">
-                  <figure className="card-base flex h-full flex-col p-6 md:p-8">
-                    {t.sample ? (
-                      <PlaceholderBadge className="self-start">
-                        Sample testimonial
-                      </PlaceholderBadge>
-                    ) : null}
-                    <blockquote className="text-body mt-4 flex-1 text-[17px] leading-relaxed">
-                      <p>&ldquo;{t.quote}&rdquo;</p>
-                    </blockquote>
-                    <figcaption className="border-line mt-6 border-t pt-4">
-                      <span className="text-navy-900 block font-semibold">
-                        {t.name}
-                      </span>
-                      <span className="text-muted-ink block text-sm">
-                        {t.role}, {t.company}
-                      </span>
-                    </figcaption>
-                  </figure>
+                  <ProjectCard
+                    project={p}
+                    wide={featuredProjects.length === 1}
+                  />
                 </Reveal>
               </li>
             ))}

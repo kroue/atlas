@@ -15,7 +15,23 @@ export function PortfolioGrid({ projects }: { projects: Project[] }) {
   const [filter, setFilter] = useState<Filter>("All")
   const visible =
     filter === "All" ? projects : projects.filter((p) => p.category === filter)
-  const filters: Filter[] = ["All", ...projectCategories]
+  const used = projectCategories.filter((c) =>
+    projects.some((p) => p.category === c),
+  )
+  const filters: Filter[] = ["All", ...used]
+
+  // Filters only help once there is more than one kind of work to choose from.
+  if (used.length < 2) {
+    return (
+      <ul className="grid gap-8">
+        {projects.map((p) => (
+          <li key={p.slug}>
+            <ProjectCard project={p} headingLevel="h2" wide />
+          </li>
+        ))}
+      </ul>
+    )
+  }
 
   return (
     <div>
@@ -49,31 +65,13 @@ export function PortfolioGrid({ projects }: { projects: Project[] }) {
         {visible.length} {visible.length === 1 ? "project" : "projects"} shown
       </p>
 
-      {visible.length > 0 ? (
-        <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map((p) => (
-            <li key={p.slug}>
-              <ProjectCard project={p} headingLevel="h2" />
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <div className="border-input bg-soft mt-10 rounded-xl border border-dashed p-10 text-center">
-          <p className="font-display text-navy-900 text-lg font-semibold">
-            No {filter} projects yet
-          </p>
-          <p className="text-muted-ink mt-2">
-            We are preparing case studies for this category.{" "}
-            <button
-              type="button"
-              className="text-link font-semibold"
-              onClick={() => setFilter("All")}
-            >
-              Show all projects
-            </button>
-          </p>
-        </div>
-      )}
+      <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {visible.map((p) => (
+          <li key={p.slug}>
+            <ProjectCard project={p} headingLevel="h2" />
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }

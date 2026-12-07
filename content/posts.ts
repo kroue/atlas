@@ -1,7 +1,5 @@
 /**
  * Insights posts. Add a post by adding an object here; the index, post page and sitemap read from it.
- * PLACEHOLDER: these two posts are samples. Edit or replace them, add a real author and date,
- * and set `sample: false`.
  */
 
 export type PostBlock =
@@ -30,10 +28,10 @@ export const posts: Post[] = [
     excerpt:
       "They sound similar and often get built the same way, but each one answers a different question. Here is how to choose.",
     date: "2026-11-18",
-    author: "[Author name]",
+    author: "The Atlas team",
     readingMinutes: 4,
     topic: "Websites",
-    sample: true,
+    sample: false,
     body: [
       {
         type: "p",
@@ -81,10 +79,10 @@ export const posts: Post[] = [
     excerpt:
       "Procurement teams skim. A profile that is built around their questions, with links that jump straight to answers, gets read.",
     date: "2026-10-30",
-    author: "[Author name]",
+    author: "The Atlas team",
     readingMinutes: 5,
     topic: "Interactive Documents",
-    sample: true,
+    sample: false,
     body: [
       {
         type: "p",

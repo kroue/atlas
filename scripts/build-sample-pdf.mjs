@@ -1,6 +1,5 @@
 // Builds public/downloads/atlas-sample-interactive-pdf.pdf: linked contents, bookmarks,
 // navigation tabs, link buttons and fillable form fields. Run with: npm run build:pdf
-// PLACEHOLDER: replace the output with a real sample from your portfolio when you have one.
 import { writeFileSync, mkdirSync } from "node:fs"
 import { PDFDocument, PDFName, PDFString, StandardFonts, rgb } from "pdf-lib"
 
@@ -14,6 +13,8 @@ const SOFT = rgb(0.957, 0.965, 0.976)
 const LINE = rgb(0.886, 0.902, 0.925)
 const BODY = rgb(0.216, 0.255, 0.318)
 const WHITE = rgb(1, 1, 1)
+const WA = "https://wa.me/639956450415"
+const wa = (msg) => `${WA}?text=${encodeURIComponent(msg)}`
 
 const doc = await PDFDocument.create()
 doc.setTitle("Atlas Media Solutions: sample interactive PDF")
@@ -81,12 +82,34 @@ function button(page, label, x, y, target, primary = true) {
 
 function chrome(page, index) {
   page.drawRectangle({ x: 0, y: H - 64, width: W, height: 64, color: NAVY })
-  page.drawRectangle({ x: 40, y: H - 38, width: 8, height: 8, color: AMBER })
-  text(page, "Atlas", 54, H - 38, { size: 13, f: bold, color: WHITE })
+  // Logo mark, same geometry as app/icon.svg (48-unit grid scaled to 20pt)
+  const k = 20 / 48
+  const top = H - 22
+  page.drawRectangle({
+    x: 40,
+    y: top - 20,
+    width: 20,
+    height: 20,
+    color: WHITE,
+  })
+  page.drawSvgPath("M24 9 L39 39 H32.2 L24 22.6 L15.8 39 H9 Z", {
+    x: 40,
+    y: top,
+    scale: k,
+    color: NAVY,
+  })
+  page.drawRectangle({
+    x: 40 + 7 * k,
+    y: top - 33 * k,
+    width: 34 * k,
+    height: 3.5 * k,
+    color: AMBER,
+  })
+  text(page, "Atlas", 68, H - 38, { size: 13, f: bold, color: WHITE })
   text(
     page,
     "Media Solutions",
-    54 + bold.widthOfTextAtSize("Atlas ", 13),
+    68 + bold.widthOfTextAtSize("Atlas ", 13),
     H - 38,
     { size: 13, color: WHITE },
   )
@@ -167,13 +190,13 @@ pages.forEach((p, i) => chrome(p, i))
   text(p, "Try it", 60, 210, { size: 13, f: bold, color: NAVY })
   paragraph(
     p,
-    "Each blue underlined line jumps to its page. The buttons below open a website and an email.",
+    "Each blue underlined line jumps to its page. The buttons below start a phone call and open a WhatsApp chat.",
     60,
     188,
     W - 120,
   )
-  let bx = button(p, "Visit website", 60, 136, "https://www.example.com")
-  button(p, "Email us", bx, 136, "mailto:hello@example.com", false)
+  let bx = button(p, "Call us", 60, 136, "tel:+639956450415")
+  button(p, "Chat on WhatsApp", bx, 136, WA, false)
 }
 
 // Page 2: services with link buttons
@@ -182,7 +205,7 @@ pages.forEach((p, i) => chrome(p, i))
   text(p, "What we do", 40, H - 160, { size: 26, f: bold, color: NAVY })
   let y = paragraph(
     p,
-    "A company profile usually lists services. Here each one links straight to more detail online.",
+    "A company profile usually lists services. Here each one opens a WhatsApp chat about that service.",
     40,
     H - 190,
     480,
@@ -215,10 +238,10 @@ pages.forEach((p, i) => chrome(p, i))
     paragraph(p, body, 60, y - 34, W - 240)
     button(
       p,
-      "Read more",
-      W - 150,
+      "Ask about this",
+      W - 160,
       y - 56,
-      "https://www.example.com/services",
+      wa(`Hello Atlas, I would like to ask about ${title}.`),
       false,
     )
     y -= 108
@@ -235,32 +258,39 @@ pages.forEach((p, i) => chrome(p, i))
 // Page 3: sample project
 {
   const p = pages[2]
-  text(p, "Sample project", 40, H - 160, { size: 26, f: bold, color: NAVY })
+  text(p, "Featured project", 40, H - 160, { size: 26, f: bold, color: NAVY })
+  text(
+    p,
+    "MEEDO water billing system for South Wao Water System, Lanao del Sur",
+    40,
+    H - 184,
+    { size: 11, f: bold, color: NAVY7 },
+  )
   const blocks = [
     [
       "The challenge",
-      "The client sent a long scanned profile with every tender. Reviewers had to scroll to find certifications and past work.",
+      "The water office needed one system for accounts, meter readings, bills and payments. Meter readers work where there is little or no signal, so readings and receipts had to work on the phone offline.",
     ],
     [
       "What we built",
-      "A rewritten profile with linked contents, section tabs on every page, project pages linked to online galleries, and an enquiry form.",
+      "An admin console for the office and an Android app for meter readers that computes each bill offline, prints receipts on a Bluetooth printer and syncs to the office once back online.",
     ],
     [
       "The result",
-      "Placeholder: describe the measured outcome of a real project here.",
+      "Meter reading, billing and collections run in one system, from the reader's phone to the office counter, with every staff action approved and logged.",
     ],
   ]
-  let y = H - 200
+  let y = H - 224
   for (const [title, body] of blocks) {
     text(p, title, 40, y, { size: 14, f: bold, color: NAVY })
     y = paragraph(p, body, 40, y - 20, W - 80) - 14
   }
   button(
     p,
-    "View the gallery online",
+    "Ask about a similar system",
     40,
     y - 10,
-    "https://www.example.com/portfolio",
+    wa("Hello Atlas, I would like to ask about a system like MEEDO."),
   )
 }
 
@@ -271,7 +301,7 @@ pages.forEach((p, i) => chrome(p, i))
   text(p, "Request a callback", 40, H - 160, { size: 26, f: bold, color: NAVY })
   paragraph(
     p,
-    "Fill in the fields, save the file and email it back to us. Every field below is a real form field.",
+    "Fill in the fields, save the file and send it to us on WhatsApp. Every field below is a real form field.",
     40,
     H - 190,
     480,
@@ -334,10 +364,10 @@ pages.forEach((p, i) => chrome(p, i))
 
   button(
     p,
-    "Email the saved form",
+    "Send it on WhatsApp",
     40,
     H - 610,
-    "mailto:hello@example.com?subject=Callback%20request",
+    wa("Hello Atlas, I am sending my filled-in callback request form."),
   )
   form.updateFieldAppearances(font)
 }

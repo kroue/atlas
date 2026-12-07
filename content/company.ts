@@ -11,7 +11,6 @@ export type ProcessStep = {
   yourPart: string
 }
 
-/** PLACEHOLDER: confirm each step matches how your team actually works. */
 export const processSteps: ProcessStep[] = [
   {
     id: "discover",
@@ -89,7 +88,6 @@ export const processSteps: ProcessStep[] = [
 
 export type Strength = { title: string; body: string }
 
-/** PLACEHOLDER: confirm these promises are true for your company before launch. */
 export const strengths: Strength[] = [
   {
     title: "One team for code, content and documents",
@@ -139,7 +137,7 @@ export type PackageTier = {
   quoteService: string
 }
 
-/** No prices on purpose: every quote is scoped first. PLACEHOLDER: adjust tiers to what you sell. */
+/** No prices on purpose: every quote is scoped first. */
 export const packages: PackageTier[] = [
   {
     id: "starter",
@@ -197,11 +195,12 @@ export const packages: PackageTier[] = [
   },
 ]
 
+// Philippine pesos, matching the local market. Change the bands here; the form and validation follow.
 export const budgetRanges = [
-  "Under $1,000",
-  "$1,000 to $5,000",
-  "$5,000 to $15,000",
-  "$15,000 to $50,000",
-  "Over $50,000",
+  "Under ₱30,000",
+  "₱30,000 to ₱100,000",
+  "₱100,000 to ₱300,000",
+  "₱300,000 to ₱1,000,000",
+  "Over ₱1,000,000",
   "Not sure yet",
 ] as const

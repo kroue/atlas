@@ -9,7 +9,7 @@ import { PortfolioGrid } from "@/components/site/portfolio-grid"
 export const metadata = pageMeta({
   title: "Portfolio",
   description:
-    "Software, websites, microsites, social media, branding and interactive PDF projects by Atlas Media Solutions, with the challenge, what we built and the result.",
+    "Case studies from Atlas Media Solutions: who each project was for, the problem, what we built and the result.",
   path: "/portfolio",
 })
 
@@ -18,7 +18,7 @@ export default function PortfolioPage() {
     <>
       <PageHeader
         title="Portfolio"
-        intro="Each project shows who it was for, the problem they had, what we built and what changed. Filter by the kind of work you are interested in."
+        intro="Each case study shows who the project was for, the problem they had, what we built and what changed."
       />
 
       <section className="section bg-white">
@@ -51,7 +51,7 @@ export default function PortfolioPage() {
         </div>
       </section>
 
-      <CtaBand title="Want results like these for your business?" />
+      <CtaBand title="Have a system or website in mind? Let's talk it through." />
     </>
   )
 }

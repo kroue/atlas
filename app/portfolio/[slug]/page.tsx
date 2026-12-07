@@ -66,7 +66,16 @@ export default async function ProjectPage({
           <dl className="mt-10 grid gap-6 sm:grid-cols-3">
             <div>
               <dt className="text-navy-300 text-sm">Client</dt>
-              <dd className="mt-1 font-semibold text-white">
+              <dd className="mt-1 flex items-center gap-3 font-semibold text-white">
+                {project.logo ? (
+                  <Image
+                    src={project.logo}
+                    alt=""
+                    width={48}
+                    height={48}
+                    className="size-12 shrink-0 rounded-full bg-white"
+                  />
+                ) : null}
                 {project.client}
               </dd>
             </div>
@@ -137,18 +146,20 @@ export default async function ProjectPage({
         </div>
       </section>
 
-      <section className="section bg-soft">
-        <div className="container-site">
-          <h2 className="text-3xl font-bold">More projects</h2>
-          <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((p) => (
-              <li key={p.slug}>
-                <ProjectCard project={p} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {related.length > 0 ? (
+        <section className="section bg-soft">
+          <div className="container-site">
+            <h2 className="text-3xl font-bold">More projects</h2>
+            <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((p) => (
+                <li key={p.slug}>
+                  <ProjectCard project={p} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
 
       <CtaBand />
     </>

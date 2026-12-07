@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import Link from "next/link"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { CircleAlert, CircleCheck, Loader2 } from "lucide-react"
@@ -12,6 +13,7 @@ import {
 } from "@/lib/contact-schema"
 import { budgetRanges } from "@/content/company"
 import { getService } from "@/content/services"
+import { site, whatsappHref } from "@/content/site"
 import { submitContact } from "@/app/contact/actions"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -21,9 +23,31 @@ import { Textarea } from "@/components/ui/textarea"
 const selectClass =
   "h-11 w-full rounded-lg border border-input bg-white px-3 text-base text-body aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20"
 
-export function ContactForm() {
+/** The message as it is pre-filled in WhatsApp. */
+function whatsappMessage(v: ContactInput) {
+  const details = [
+    `Name: ${v.name}`,
+    `Email: ${v.email}`,
+    v.phone && `Phone: ${v.phone}`,
+    v.company && `Company: ${v.company}`,
+    `Budget: ${v.budget}`,
+  ].filter(Boolean)
+  return [
+    `Hello ${site.name}, I would like to ask about ${v.service}.`,
+    details.join("\n"),
+    v.message,
+  ].join("\n\n")
+}
+
+export function ContactForm({
+  delivery,
+}: {
+  /** "whatsapp" while email delivery is not configured: the message opens in WhatsApp, ready to send. */
+  delivery: "email" | "whatsapp"
+}) {
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle")
   const [serverError, setServerError] = useState("")
+  const [waLink, setWaLink] = useState("")
   const successRef = useRef<HTMLDivElement>(null)
   const errorRef = useRef<HTMLDivElement>(null)
 
@@ -61,6 +85,15 @@ export function ContactForm() {
 
   const onSubmit = async (values: ContactInput) => {
     setServerError("")
+    if (delivery === "whatsapp") {
+      if (values.website) return // honeypot
+      const link = whatsappHref(whatsappMessage(values))
+      setWaLink(link)
+      window.open(link, "_blank", "noopener,noreferrer")
+      reset()
+      setStatus("success")
+      return
+    }
     try {
       const result = await submitContact(values)
       if (result.ok) {
@@ -79,6 +112,38 @@ export function ContactForm() {
       )
       setStatus("error")
     }
+  }
+
+  if (status === "success" && delivery === "whatsapp") {
+    return (
+      <div
+        ref={successRef}
+        tabIndex={-1}
+        role="status"
+        className="border-success/30 shadow-card rounded-xl border bg-white p-8"
+      >
+        <CircleCheck className="text-success size-8" aria-hidden />
+        <h2 className="mt-4 text-2xl font-bold">
+          Your message is ready in WhatsApp.
+        </h2>
+        <p className="text-muted-ink mt-3">
+          WhatsApp has opened in a new tab with your message filled in. Press
+          send there and we will reply within one working day. If it did not
+          open, use the button below.
+        </p>
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+          <Button asChild>
+            <a href={waLink} target="_blank" rel="noopener noreferrer">
+              Open WhatsApp
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </Button>
+          <Button variant="outline" onClick={() => setStatus("idle")}>
+            Write another message
+          </Button>
+        </div>
+      </div>
+    )
   }
 
   if (status === "success") {
@@ -248,21 +313,35 @@ export function ContactForm() {
         />
       </div>
 
-      <Button
-        type="submit"
-        size="lg"
-        className="mt-8 w-full sm:w-auto"
-        disabled={isSubmitting}
-      >
-        {isSubmitting ? (
-          <>
-            <Loader2 className="size-5 animate-spin" aria-hidden />
-            Sending your message
-          </>
-        ) : (
-          "Send message"
-        )}
-      </Button>
+      <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+        <Button
+          type="submit"
+          size="lg"
+          className="w-full sm:w-auto"
+          disabled={isSubmitting}
+        >
+          {isSubmitting ? (
+            <>
+              <Loader2 className="size-5 animate-spin" aria-hidden />
+              Sending your message
+            </>
+          ) : delivery === "whatsapp" ? (
+            "Send via WhatsApp"
+          ) : (
+            "Send message"
+          )}
+        </Button>
+        <p className="text-muted-ink text-sm">
+          {delivery === "whatsapp"
+            ? "Your message opens in WhatsApp, ready to send. "
+            : null}
+          We use your details only to reply. See our{" "}
+          <Link href="/privacy" className="text-link font-medium">
+            privacy policy
+          </Link>
+          .
+        </p>
+      </div>
     </form>
   )
 }

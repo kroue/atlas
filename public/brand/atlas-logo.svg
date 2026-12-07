@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 48">
+  <!-- Text uses Plus Jakarta Sans; install the font or outline the text before sending to print. -->
+  <rect width="48" height="48" rx="11" fill="#0b1f3a"/>
+  <path d="M24 9 L39 39 H32.2 L24 22.6 L15.8 39 H9 Z" fill="#ffffff"/>
+  <rect x="7" y="29.5" width="34" height="3.5" fill="#f5a524"/>
+  <text x="62" y="33" font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="27" letter-spacing="-0.4"><tspan font-weight="800" fill="#0b1f3a">Atlas</tspan><tspan font-weight="500" fill="#4b5563" dx="8">Media Solutions</tspan></text>
+</svg>
