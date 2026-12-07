@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- PLACEHOLDER favicon built from the text wordmark. Replace with the real logo mark. -->
+  <rect width="64" height="64" rx="12" fill="#0b1f3a"/>
+  <path fill-rule="evenodd" d="M32 14 L48 50 H40.5 L37.4 42.5 H26.6 L23.5 50 H16 Z M29 36.5 H35 L32 29 Z" fill="#ffffff"/>
+  <rect x="44" y="44" width="8" height="8" fill="#f5a524"/>
+</svg>
